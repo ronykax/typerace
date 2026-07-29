@@ -1,0 +1,53 @@
+---
+description: Bun monorepo workspaces conventions for typerace
+alwaysApply: true
+---
+
+# Bun Workspaces (typerace)
+
+This repo is a Bun monorepo. Workspaces live under `packages/*` (`frontend`, `backend`). Always respect workspace boundaries.
+
+## Root package.json
+
+- Keep `"private": true` and `"workspaces": ["packages/*"]`.
+- Do **not** add `"dependencies"` or `"devDependencies"` to the root. Each package owns its own deps.
+- Root may hold shared scripts only (e.g. lint/check).
+
+```json
+// ❌ BAD — app deps at root
+{
+  "dependencies": { "zod": "^3.0.0" }
+}
+
+// ✅ GOOD — root is workspace shell only
+{
+  "name": "typerace",
+  "private": true,
+  "workspaces": ["packages/*"]
+}
+```
+
+## Package dependencies
+
+- Add npm deps inside the target package, never at the root:
+
+```sh
+cd packages/frontend && bun add zod
+```
+
+- Link sibling packages with `workspace:*`:
+
+```json
+// packages/backend/package.json
+{
+  "dependencies": {
+    "frontend": "workspace:*"
+  }
+}
+```
+
+## Install & commands
+
+- Run `bun install` from the **repo root** so all workspaces resolve and share `node_modules`.
+- Prefer package-local scripts (`cd packages/<name> && bun run …`) or root scripts that intentionally orchestrate workspaces.
+- Do not flatten packages into the root or invent a second package manager layout.
