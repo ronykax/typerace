@@ -1,5 +1,15 @@
 {
   "name": "typerace",
   "private": true,
-  "workspaces": ["packages/*"]
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "check": "ultracite check",
+    "fix": "ultracite fix"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.3",
+    "ultracite": "7.9.4"
+  }
 }
