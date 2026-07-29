@@ -1,6 +1,9 @@
 {
   "name": "frontend",
   "private": true,
+  "scripts": {
+    "type-check": "tsc --noEmit"
+  },
   "devDependencies": {
     "@types/bun": "latest",
     "typescript": "^5"
