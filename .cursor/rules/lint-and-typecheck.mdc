@@ -1,0 +1,40 @@
+---
+description: After code changes, run bun check/fix and per-package type-check
+alwaysApply: true
+---
+
+# Lint, Format & Type-Check
+
+After writing or editing code, always verify quality before finishing. Do not skip these steps.
+
+## 1. Lint & format (repo root)
+
+From the monorepo root:
+
+```sh
+bun check
+```
+
+If issues are reported, auto-fix first:
+
+```sh
+bun fix
+```
+
+Then re-run `bun check`. If anything remains, fix it manually and check again until clean.
+
+## 2. Type-check (each package)
+
+Run type-check in **every** workspace package you touched (or both if unsure):
+
+```sh
+cd packages/frontend && bun type-check
+cd packages/backend && bun type-check
+```
+
+Fix any TypeScript errors before considering the task done.
+
+## Notes
+
+- `check` / `fix` are root scripts (Ultracite/Biome). `type-check` is per-package (`tsc --noEmit`).
+- Never claim the work is done while `bun check` or a package `bun type-check` still fails.
